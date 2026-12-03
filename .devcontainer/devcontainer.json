@@ -1,0 +1,6 @@
+{
+  "name": "MovieBox Android",
+  "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
+  "features": { "ghcr.io/devcontainers/features/android-sdk:1": { "version": "latest" }, "ghcr.io/devcontainers/features/gradle:1": { "version": "latest" } },
+  "customizations": { "vscode": { "extensions": ["vscjava.vscode-java-pack", "fwcd.kotlin"] } }
+}
