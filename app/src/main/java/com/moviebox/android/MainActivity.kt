@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
     private val api = MovieBoxApi()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { MovieBoxApp(api) }
+        setContent { MovieBoxShell(api) }
     }
 }
 
