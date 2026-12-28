@@ -163,16 +163,16 @@ fun MovieBoxShell(api: MovieBoxApi) {
   } }
  }
 }
-@Composable private fun DetailPage(modifier:Modifier,item:DemoTitle,onPlay:()->Unit,onEpisodes:()->Unit,onSave:()->Unit) {
+@Composable private fun DetailPage(modifier:Modifier,media:DemoTitle,onPlay:()->Unit,onEpisodes:()->Unit,onSave:()->Unit) {
  LazyColumn(modifier.fillMaxSize()) {
-  item { AsyncImage(item.image,null,Modifier.fillMaxWidth().height(310.dp),contentScale=androidx.compose.ui.layout.ContentScale.Crop) }
+  item { AsyncImage(media.image,null,Modifier.fillMaxWidth().height(310.dp),contentScale=androidx.compose.ui.layout.ContentScale.Crop) }
   item { Column(Modifier.padding(20.dp)) {
-   Text(item.kind,color=MbRed,fontWeight=FontWeight.Bold);Text(item.name,color=Color.White,style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Black)
-   Text(item.year+" · HD · MovieBox",color=MbMuted,modifier=Modifier.padding(top=5.dp))
-   Text(item.synopsis,color=Color.LightGray,modifier=Modifier.padding(top=16.dp))
+   Text(media.kind,color=MbRed,fontWeight=FontWeight.Bold);Text(media.name,color=Color.White,style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Black)
+   Text(media.year+" · HD · MovieBox",color=MbMuted,modifier=Modifier.padding(top=5.dp))
+   Text(media.synopsis,color=Color.LightGray,modifier=Modifier.padding(top=16.dp))
    Button(onClick=onPlay,Modifier.fillMaxWidth().padding(top=18.dp)){Icon(Icons.Default.PlayArrow,null);Text(" Play")}
    OutlinedButton(onClick=onSave,Modifier.fillMaxWidth()){Icon(Icons.Default.BookmarkAdd,null);Text(" Add to My List")}
-   if(item.kind=="SERIES") OutlinedButton(onClick=onEpisodes,Modifier.fillMaxWidth()){Text(" Seasons & Episodes")}
+   if(media.kind=="SERIES") OutlinedButton(onClick=onEpisodes,Modifier.fillMaxWidth()){Text(" Seasons & Episodes")}
   } }
  }
 }
